@@ -28,6 +28,11 @@
     ],
     "related_identifiers": [
       {
+        "identifier": "https://github.com/ayunabezx/zuiho-oss",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
         "identifier": "https://arxiv.org/abs/2512.20687",
         "relation": "cites",
         "resource_type": "publication-preprint"

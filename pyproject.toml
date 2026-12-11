@@ -20,5 +20,9 @@ dependencies = [
   "numpy>=1.26.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/ayunabezx/zuiho-oss"
+Repository = "https://github.com/ayunabezx/zuiho-oss"
+
 [tool.setuptools.packages.find]
 include = ["zuiho*"]

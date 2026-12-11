@@ -5,6 +5,8 @@ authors:
   - name: "ZUIHO Research Project (ayunabe)"
 version: "1.0.0"
 date-released: "2026-12-11"
+repository-code: "https://github.com/ayunabezx/zuiho-oss"
+url: "https://github.com/ayunabezx/zuiho-oss"
 license: "Apache-2.0"
 keywords:
   - Parametric RAG
