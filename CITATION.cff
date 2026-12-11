@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use ZUIHO, GaussBell-Hyperbolic VQ, int64 Super-Cells, or PHOTON_ZUIHO, please cite this work."
+title: "ZUIHO_nano_45M and GaussBell-Hyperbolic VQ: Zero-Backprop 63.13B Dual-Memory, int64 Super-Cells Down to 15M Parameters, and PHOTON Complementation"
+authors:
+  - name: "ZUIHO Research Project (ayunabe)"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: "Apache-2.0"
+keywords:
+  - Parametric RAG
+  - Product-Key Memory
+  - Gaussian-Hyperbolic Quantization
+  - Vector Quantization
+  - Super-Cell Packing
+  - PHOTON
+  - Small Language Models

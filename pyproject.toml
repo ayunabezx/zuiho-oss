@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zuiho"
+version = "1.0.0"
+description = "ZUIHO_nano_45M & GaussBell-Hyperbolic VQ: Zero-Backprop 63.13B Dual-Memory, int64 Super-Cells, and PHOTON Complementation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "ZUIHO Research Project (ayunabe)" }
+]
+dependencies = [
+  "torch>=2.2.0",
+  "transformers>=4.48.0",
+  "safetensors>=0.4.2",
+  "datasets>=2.18.0",
+  "numpy>=1.26.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["zuiho*"]

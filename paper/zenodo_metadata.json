@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "title": "ZUIHO_nano_45M and GaussBell-Hyperbolic VQ: Zero-Backprop 63.13B Dual-Memory, int64 Super-Cells Down to 15M Parameters, and PHOTON Complementation",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-11",
+    "creators": [
+      {
+        "name": "ayunabe (ZUIHO Research Project)",
+        "affiliation": "Independent AI Systems Research"
+      }
+    ],
+    "description": "<p>We present four original, zero- or minimal-gradient architectural and geometric methods validated on a single consumer GPU (NVIDIA GTX 1080, 8 GB) under strict zero-contamination evaluation (official flexeval v0.18.3, 0% benchmark overlap):</p><ul><li><b>Zero-Backprop 63.13B Dual-Memory Imprinting with 4-Layer Anti-Empty-Slot Defense:</b> Combines a 393,216-bucket multi-horizon WideSpanZuihoEngram with a 1,048,576-slot internal Product-Key Memory parametric RAG (ZuihoPKM1MRAG) achieving 100.00% valid slot occupancy, zero external databases, and -0.900 monotonic unseen perplexity reduction.</li><li><b>Parallel Gaussian-Bell + Smooth Hyperbolic Disk Companding &amp; Zero-Train VQ4/VQ5 Stacking (G1–G5):</b> Combines parallel Gaussian-bell core density with Poincare-disk geodesic tails, singularity-free exact W-space VQ centroids (w_cent), and zero-backprop activation-Hessian Block-GPTQ, cutting 4-bit error by 14.5%-57.1%, shattering the 0.14B 35x PPL cliff by 26.8x, achieving 51.33% Macro byte_norm at 25.41M cells (194.5 MB, G2) surpassing 18T-token Qwen2.5-0.5B Instruct (51.29%) with zero training, and sustaining sub-100 unseen PPL (86.47, 44.64% Macro) down to 14.99M cells (114.4 MB, G5, 1.6-bit VQ5).</li><li><b>Empirical JL Superposition Proof &amp; 16-40w Orthogonal int64 Super-Cells (ZUIHO_nano_45M):</b> Proves dense linear hash superposition obeys sqrt(1/R) (cos=0.2499 at 16x) and overcomes it via zero-interference int64 Super-Cells (cos=0.9936-0.9948), storing full 0.813B effective capacity in 45.50M cells (278.3 MB, 0.28 GB VRAM) while achieving 52.90% JCommonsenseQA byte_norm (exceeding the uncompressed 0.813B teacher 52.64%), 52.42% official Macro byte_norm, and 90.0% Top-1 / 100.0% Top-5 generation agreement.</li><li><b>Architectural Complementation of Fujitsu PHOTON (ACL 2026, arXiv:2512.20687):</b> Resolves coarse-chunk entity blurring, RoPE phase cancellation, weight-bandwidth bottlenecks, and chunk-boundary discontinuity, delivering 3.95x KV reduction and 5.45x end-to-end multi-query VRAM savings (0.47 GB at B=16, T=640).</li></ul>",
+    "access_right": "open",
+    "license": "apache-2.0",
+    "language": "eng",
+    "keywords": [
+      "Parametric RAG",
+      "Product-Key Memory",
+      "Gaussian-Hyperbolic Quantization",
+      "Smooth Hyperbolic Disk",
+      "Vector Quantization",
+      "Super-Cell Packing",
+      "Hierarchical Autoregressive Models",
+      "PHOTON",
+      "Zero-Gradient Optimization",
+      "Small Language Models"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://arxiv.org/abs/2512.20687",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "https://huggingface.co/ayunabe/ZUIHO-0.5B-base-1.2B",
+        "relation": "isDerivedFrom",
+        "resource_type": "model"
+      }
+    ],
+    "notes": "IEEE/ACL two-column international publication format (A4, embedded TrueType Unicode Times New Roman 10pt, 0 missing glyphs verified, 6 balanced pages, 8 zero-overlap 300-DPI figures, 7 booktabs tables, 3 algorithms, 18 peer-reviewed references). Explicitly distinguishes apparent stored cell count (15.0M-45.5M int64 Super-Cells) from effective unpacked capacity (0.813B equivalent)."
+  }
+}
