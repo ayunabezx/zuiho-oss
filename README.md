@@ -42,7 +42,7 @@ Official open-source implementation and LaTeX paper repository for **ZUIHO\_nano
 | **`ZUIHO_nano_45M` (Official\*)** | **45.50M** | **278 MB** | **23.7** | **51.93%** | **52.90% (57.82%)** | **52.42%** |
 | `ZUIHO v4.1` (0.813B Teacher\*) | 812.7M | 2.44 GB | 22.2 | 52.55% | 52.64% (58.53%) | 52.60% |
 
-> **Transparent Parameter Accounting:** We explicitly distinguish *stored cell count* (`15.0M`–`45.5M` `int64` Super-Cells) from *effective unpacked capacity* (`0.813B` equivalent).
+> **Transparent Parameter & Evaluation Accounting:** We explicitly distinguish *stored cell count* (`15.0M`–`45.5M` `int64` Super-Cells) from *effective unpacked capacity* (`0.813B` equivalent). Rows marked with `*` are evaluated on packaged HF releases using official `flexeval` v0.18.3; `G1`–`G5` and `ZBP` rows are evaluated on the identical full 959 XWinograd-JA + 1,119 JCommonsenseQA `byte_norm` splits via simulated quantization.
 
 ---
 
@@ -53,6 +53,7 @@ ZUIHO-OSS/
 ├── zuiho/
 │   ├── configuration_zuiho.py      # HuggingFace AutoConfig
 │   ├── modeling_zuiho.py           # Unified Dual-Memory + int64 Super-Cell + PHOTON KV model
+│   ├── dual_memory.py              # Algorithm 1 reference: OPQ + Balanced K-Means + Empirical Bayes + Bitmask
 │   └── compression/
 │       ├── gausshyp.py             # GaussBell + SH4 companding & 16-in-1 int64 Super-Cell pack/unpack
 │       ├── vq_gptq.py              # Singularity-free VQ4/VQ5 (w_cent) + Zero-Backprop Block-GPTQ

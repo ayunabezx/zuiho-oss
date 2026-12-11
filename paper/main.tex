@@ -125,7 +125,7 @@ SH4 Smooth Hyperbolic ($\beta=1.85$)* & 4.0 & 0.9936 & 23.4 & 51.97\% \\
 Scalar SH2 (Uniform 2-bit Cliff) & 2.0 & 0.8447 & 1521 & 38.62\% \\
 Boundary VQ4 ($\beta=2.8$, inv-$\operatorname{atanh}$) & 2.0 & 0.8909 & 560.4 & 40.15\% \\
 Exact VQ4 ($\mathbf{w}_{\mathrm{cent}}$, Zero-Grad) & 2.0 & 0.9573 & 56.7 & 46.29\% \\
-\textbf{ZBP-GPTQ + VQ4 (18.3M, 0-Grad)} & \textbf{2.0} & \textbf{0.9510} & \textbf{41.8} & \textbf{49.20\%} \\
+\textbf{ZBP-GPTQ + VQ4 (18.3M, 0-Grad)} & \textbf{2.0} & \textbf{0.908} & \textbf{41.8} & \textbf{49.20\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -163,9 +163,9 @@ Uncompressed Teacher (v4.1) & 812.7M & 2440M & 1.000 & 22.2 & 52.60\% \\
 G1: All GaussBell + SH4 (16w) & 35.84M & 274M & 0.995 & 23.1 & 51.29\% \\
 \textbf{G2: GB-SH4 Skel + GB-VQ4 MLP} & \textbf{25.41M} & \textbf{195M} & \textbf{0.971} & \textbf{29.2} & \textbf{51.33\%} \\
 G3: GB-SH4 Skel + GB-VQ5 MLP & 23.32M & 179M & 0.956 & 36.3 & 49.80\% \\
-ZBP: All VQ4 + GPTQ (32w) & 18.30M & 139M & 0.951 & 41.8 & 49.20\% \\
+ZBP: All VQ4 + GPTQ (32w) & 18.30M & 139M & 0.908 & 41.8 & 49.20\% \\
 \textbf{G5: All GB-VQ5 1.6b (40w)} & \textbf{14.99M} & \textbf{114M} & \textbf{0.860} & \textbf{86.5} & \textbf{44.64\%} \\
-ZBP: All VQ8 1.0b (64w, Wall) & 9.50M & 72M & 0.829 & 725.7 & 36.49\% \\
+ZBP: All VQ8 1.0b (64w, Wall) & 9.50M & 72M & 0.749 & 725.7 & 36.49\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -255,7 +255,7 @@ Under identical official \texttt{flexeval} v0.18.3~\cite{flexeval2026} protocols
 
 \begin{table}[!t]
 \centering
-\caption{Public Baseline \& Zero-Training Stacking Comparison (Accuracy \%; *Official \texttt{flexeval}).}
+\caption{Public Baseline \& Zero-Training Stacking Comparison (Accuracy \%; *Official \texttt{flexeval} v0.18.3 on packaged HF models; G2/G5/ZBP evaluated via identical full 959+1,119-item \texttt{byte\_norm} simulated quantization).}
 \label{tab:main}
 \scriptsize
 \begin{tabular}{@{}lrrrr@{}}

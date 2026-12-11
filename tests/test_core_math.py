@@ -4,6 +4,7 @@ from __future__ import annotations
 import unittest
 import torch
 
+from zuiho import imprint_pkm_four_layer
 from zuiho.compression import (
     HyperbolicContextChunker,
     make_gbell_sh_lut,
@@ -64,6 +65,16 @@ class TestZuihoCoreMath(unittest.TestCase):
         expected_norm = (w * kn).sum(dim=-2).squeeze(-1)
         actual_norm = kc.norm(dim=-1)
         self.assertLess((actual_norm - expected_norm).abs().max().item(), 1e-4)
+
+    def test_pkm_four_layer_imprinting_100pct_occupancy(self):
+        torch.manual_seed(99)
+        keys = torch.randn(512, 32)
+        targets = torch.randn(512, 64)
+        res = imprint_pkm_four_layer(keys, targets, k1=16, k2=16, tau=4.0)
+        self.assertEqual(res["val_i8"].shape, (256, 64))
+        self.assertEqual(res["val_i8"].dtype, torch.int8)
+        self.assertEqual(res["slot_valid"].shape, (256,))
+        self.assertAlmostEqual(res["valid_occupancy"], 1.0, places=6)
 
 
 if __name__ == "__main__":

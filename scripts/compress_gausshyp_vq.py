@@ -40,7 +40,8 @@ def main():
     parser.add_argument("--model-dir", type=str, required=True, help="Path or HuggingFace repo ID of uncompressed ZUIHO model")
     parser.add_argument("--tier", type=str, default="G2", choices=list(TIER_PRESETS.keys()), help="Compression tier preset")
     parser.add_argument("--calib-docs", type=int, default=32, help="Number of disjoint Japanese Wikipedia docs for Hessian calibration")
-    parser.add_argument("--output-dir", type=str, required=True, help="Directory to save compressed tensors & report")
+    parser.add_argument("--output-dir", type=str, required=True, help="Directory to save packed int64 safetensors & report")
+    parser.add_argument("--save-unpacked-eval", action="store_true", help="Also save unpacked FP32 w_hat weights for direct evaluation")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 
@@ -69,13 +70,16 @@ def main():
         torch.cuda.empty_cache()
 
     sd = {k: v.cpu() for k, v in model.state_dict().items()}
-    new_sd = {}
+    packed_sd = {}
+    unpacked_sd = {} if args.save_unpacked_eval else None
     cos_list = []
 
-    print(f"[Step 2] Compressing dense matrices ({preset['skel']} skeleton / {preset['mlp']} MLP)...")
+    print(f"[Step 2] Compressing dense matrices ({preset['skel']} skeleton / {preset['mlp']} MLP) into int64 Super-Cells...")
     for k, v in sd.items():
         if k.startswith(("engram64k.", "pkm_rag.")) or k in ("norm_f.weight", "lm_head_prior_bias") or "norm" in k or "canon" in k:
-            new_sd[k] = v
+            packed_sd[k] = v
+            if unpacked_sd is not None:
+                unpacked_sd[k] = v
             continue
         is_mlp = (".c_fc." in k or ".c_proj." in k)
         mode = preset["mlp"] if is_mlp else preset["skel"]
@@ -85,25 +89,38 @@ def main():
         w_dev = v.to(device)
         if mode == "gbsh4":
             res = quantize_gbell_sh4(w_dev, hessian=h_mat, group_size=64, adaptive=True)
-        elif mode == "gbvq4":
-            res = quantize_vq_gptq_int64(w_dev, hessian=h_mat, block_d=4, group_size=preset["gs_vq"])
-        elif mode == "gbvq5":
-            res = quantize_vq_gptq_int64(w_dev, hessian=h_mat, block_d=5, group_size=preset["gs_vq"])
+            packed_sd[f"{k}.super_cells"] = res["super_cells"].cpu()
+            packed_sd[f"{k}.scales"] = res["scales"].cpu()
+            packed_sd[f"{k}.lut"] = res["lut"].cpu()
+        elif mode in ("gbvq4", "gbvq5"):
+            bd = 4 if mode == "gbvq4" else 5
+            res = quantize_vq_gptq_int64(w_dev, hessian=h_mat, block_d=bd, group_size=preset["gs_vq"])
+            packed_sd[f"{k}.super_cells"] = res["super_cells"].cpu()
+            packed_sd[f"{k}.codebook"] = res["codebook"].cpu()
         else:
             raise ValueError(mode)
 
-        new_sd[k] = res["w_hat"].cpu()
+        if unpacked_sd is not None:
+            unpacked_sd[k] = res["w_hat"].cpu()
         cos_list.append(res["cosine"])
 
-    save_file(new_sd, str(out_dir / "model.safetensors"))
+    packed_path = out_dir / "model_packed_int64.safetensors"
+    save_file(packed_sd, str(packed_path))
+    if unpacked_sd is not None:
+        save_file(unpacked_sd, str(out_dir / "model_unpacked_eval.safetensors"))
+
+    packed_elems = sum(t.numel() for t in packed_sd.values())
+    packed_mb = packed_path.stat().st_size / (1024 ** 2)
     report = {
         "tier": args.tier,
         "description": preset["desc"],
+        "packed_elements_M": round(packed_elems / 1e6, 2),
+        "packed_file_MB": round(packed_mb, 1),
         "mean_weight_cosine": round(sum(cos_list) / max(1, len(cos_list)), 5),
         "elapsed_sec": round(time.time() - t0, 1),
     }
     (out_dir / "compression_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"[Done] Saved -> {out_dir} | Mean cos={report['mean_weight_cosine']:.5f} | Time={report['elapsed_sec']}s")
+    print(f"[Done] Saved -> {packed_path} | Elements={report['packed_elements_M']:.2f}M | Size={report['packed_file_MB']:.1f} MB | Mean cos={report['mean_weight_cosine']:.5f} | Time={report['elapsed_sec']}s")
 
 
 if __name__ == "__main__":
