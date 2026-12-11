@@ -1,7 +1,7 @@
 # ZUIHO-OSS: Dual-Memory Imprinting, GaussBell-Hyperbolic VQ, `int64` Super-Cells & PHOTON Complementation
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Paper: Zenodo Preprint](https://img.shields.io/badge/Paper-Zenodo_Preprint_2026-green.svg)](paper/ZUIHO_nano_45M_Zenodo_Preprint_2026.pdf)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25088141.svg)](https://doi.org/10.5281/zenodo.25088141)
 [![LaTeX: IEEEtran](https://img.shields.io/badge/LaTeX-IEEEtran_Source-orange.svg)](paper/main.tex)
 
 Official open-source implementation and LaTeX paper repository for **ZUIHO\_nano\_45M**, **GaussBell-Hyperbolic VQ (`G1`–`G5`)**, and **PHOTON\_ZUIHO** — developed and validated end-to-end on a **single consumer GPU (NVIDIA GTX 1080, 8 GB)** under strict zero-contamination evaluation (official `flexeval` v0.18.3, 0% benchmark overlap).

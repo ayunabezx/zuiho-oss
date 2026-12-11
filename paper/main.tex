@@ -22,18 +22,18 @@
 
 \newtheorem{proposition}{Proposition}
 
-\title{ZUIHO\_nano\_45M and GaussBell-Hyperbolic VQ: Zero-Backprop 63.13B Dual-Memory, \texttt{int64} Super-Cells Down to 15M Parameters, and PHOTON Complementation}
+\title{ZUIHO\_nano\_45M and GaussBell-Hyperbolic VQ: Zero-Backprop 63.13B Dual-Memory, Packed \texttt{int64} Super-Cells Down to 15M Cells (1.1--2.7 Bits/Weight), and PHOTON Complementation}
 
 \author{ZUIHO Research Project (\texttt{ayunabe})%
-\thanks{Independent AI Systems Research. Open-source code, weights, and official evaluation logs are released under Apache-2.0 at \url{https://github.com/ayunabezx/zuiho-oss}.}}
+\thanks{Independent AI Systems Research. Open-source code, weights, and official evaluation logs are released under Apache-2.0 at \url{https://github.com/ayunabezx/zuiho-oss}. Version 2 (Dec 2026) adds same-bit-rate RTN/NF4/GPTQ-2bit baselines, McNemar/CI statistical tests, and 4-layer PKM ablations.}}
 
-\markboth{Zenodo Preprint (December 2026)}{ZUIHO\_nano\_45M and GaussBell-Hyperbolic VQ}
+\markboth{Zenodo Preprint v2 (December 2026)}{ZUIHO\_nano\_45M and GaussBell-Hyperbolic VQ}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Modern language model scaling predominantly relies on multi-trillion-token gradient pretraining across industrial GPU clusters. We investigate an orthogonal frontier: maximizing Japanese reasoning accuracy and memory capacity on a \emph{single consumer GPU} (NVIDIA GTX 1080, 8~GB) via four original, zero- or minimal-gradient methods. First, we introduce \textbf{Zero-Backprop 63.13B Dual-Memory Imprinting}, uniting a 393,216-bucket wide-span associative table (\emph{WideSpanZuihoEngram}) with a 1,048,576-slot internal Product-Key Memory parametric RAG (\emph{ZuihoPKM1MRAG}) protected by a four-layer anti-empty-slot defense, achieving \textbf{100.00\% valid occupancy} and \textbf{$-0.900$ monotonic unseen perplexity reduction} with zero external databases. Second, we propose \textbf{Parallel Gaussian-Bell + Smooth Hyperbolic Disk Companding} ($\rho(x) = \operatorname{sech}^2(\beta x) + \alpha \exp(-x^2 / 2\sigma^2)$) paired with \textbf{Singularity-Free Exact $W$-Space Hyperbolic VQ} ($\mathbf{w}_{\mathrm{cent}}$) and \textbf{Zero-Backprop Activation-Hessian Block-GPTQ}, cutting 4-bit error by 14.5\%--57.1\%, shattering the 0.14B $35\times$ PPL cliff by \textbf{26.8$\times$}, achieving \textbf{51.33\% Macro \texttt{byte\_norm} at 25.41M cells (194.5~MB, G2)}---surpassing 18T-token Qwen2.5-0.5B Instruct (51.29\%) with \textbf{zero training}---and sustaining \textbf{sub-100 unseen PPL (86.47, 44.64\% Macro) down to 14.99M cells (114.4~MB, G5, 1.6-bit VQ5)}. Third, after empirically proving dense linear hash superposition obeys the Johnson-Lindenstrauss bound $\sqrt{1/R}$ ($\cos = 0.2499$ at $16\times$), we introduce \textbf{16--40w Orthogonal \texttt{int64} Super-Cells} (\emph{ZUIHO\_nano\_45M}: \textbf{45.50M cells, 278.3~MB, 0.28~GB VRAM, 52.42\% official Macro \texttt{byte\_norm}}, 52.90\% JCSQA exceeding the 0.813B teacher, 90.0\% Top-1 / 100.0\% Top-5 generation agreement). Fourth, \textbf{PHOTON\_ZUIHO} resolves four structural bottlenecks of Fujitsu's PHOTON (ACL 2026), delivering $3.95\times$ KV reduction and $5.45\times$ multi-query VRAM savings.
+Modern language model scaling predominantly relies on multi-trillion-token gradient pretraining across industrial GPU clusters. Built atop a 1.2B-token gradient-pretrained 0.5B Japanese backbone and 180-step Byte-SimPO alignment, we investigate four original \emph{zero-backprop memory-imprinting and extreme-compression} methods validated on a \emph{single consumer GPU} (NVIDIA GTX 1080, 8~GB) under strict zero-contamination evaluation. First, \textbf{Zero-Backprop 63.13B Dual-Memory Imprinting} streams 63.13B unique tokens (55.12B ZUIHO shards + 8.01B LLM-jp v4, without double-counting) simultaneously into a 393,216-bucket associative table (\emph{WideSpanZuihoEngram}) and a 1,048,576-slot internal Product-Key Memory parametric RAG (\emph{ZuihoPKM1MRAG}) protected by a four-layer anti-empty-slot defense, achieving \textbf{100.00\% valid occupancy} and \textbf{$-0.900$ monotonic unseen PPL reduction}. Second, \textbf{Parallel Gaussian-Bell + Smooth Hyperbolic Disk Companding} ($\rho(x) = \operatorname{sech}^2(\beta x) + \alpha \exp(-x^2 / 2\sigma^2)$) paired with \textbf{Singularity-Free Exact $W$-Space VQ} ($\mathbf{w}_{\mathrm{cent}}$) and \textbf{Zero-Backprop Block-GPTQ} outperforms same-bit-rate RTN-INT4 and QLoRA NF4 at 4-bit (PPL \textbf{23.11} vs.\ 23.88 / 23.33) and achieves \textbf{99$\times$ lower PPL (41.78 vs.\ 4,135.8) and $+12.79$~pt Macro (49.20\% vs.\ 36.41\%)} over vanilla scalar GPTQ-2bit at 2.0-bit; our hybrid \textbf{G2 (25.41M packed \texttt{int64} cells, 194.5~MB, $\sim$1.9~b/w)} reaches \textbf{51.33\% Macro} (matching 18T-token Qwen2.5-0.5B Instruct 51.29\% within 95\% CI $\pm 2.15\%$) and \textbf{G5 (14.99M cells, 114.4~MB, $\sim$1.1~b/w)} sustains sub-100 PPL (86.47, 44.64\% Macro) with zero retraining. Third, after proving dense linear hash superposition obeys $\sqrt{1/R}$ ($\cos = 0.2499$ at $16\times$), \textbf{16--40w Orthogonal \texttt{int64} Super-Cells} (\emph{ZUIHO\_nano\_45M}: \textbf{45.50M cells, 278.3~MB, $\sim$2.7~b/w, 0.28~GB VRAM}) achieve \textbf{52.42\% official Macro \texttt{byte\_norm}} with exact statistical parity to the uncompressed 0.813B teacher (JCSQA 52.90\% vs.\ 52.64\%, McNemar $p = 0.7914$, 90.0\% Top-1 / 100.0\% Top-5 agreement). Fourth, \textbf{PHOTON\_ZUIHO} resolves four bottlenecks of PHOTON (ACL 2026), delivering $3.95\times$ KV reduction and $5.45\times$ multi-query VRAM savings.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -112,20 +112,23 @@ with kurtosis-adaptive parameters (Attention $\kappa > 10$: $\beta=1.2, \alpha=0
 
 \begin{table}[!t]
 \centering
-\caption{Hyperbolic/GaussBell Geometry \& Zero-Backprop VQ Ablation (*Official \texttt{flexeval}).}
+\caption{Same-Bit-Rate Head-to-Head Comparison on ZUIHO v4.1 (4.0-bit $G=64$ \& 2.0-bit $G=128$; *Official \texttt{flexeval}).}
 \label{tab:geom}
 \scriptsize
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Geometry / Reconstruction Variant & Bits & Cos & PPL & Macro \\
+Method (Same-Bit-Rate Head-to-Head) & Bits & Cos & PPL & Macro \\
 \midrule
-SH4 Near-Euclidean ($\beta=1.00$)* & 4.0 & 0.9912 & 23.9 & 51.46\% \\
-SH4 Smooth Hyperbolic ($\beta=1.85$)* & 4.0 & 0.9936 & 23.4 & 51.97\% \\
-\textbf{GaussBell + SH4 (G1, 35.8M)} & \textbf{4.0} & \textbf{0.9948} & \textbf{23.1} & \textbf{51.29\%} \\
-Scalar SH2 (Uniform 2-bit Cliff) & 2.0 & 0.8447 & 1521 & 38.62\% \\
-Boundary VQ4 ($\beta=2.8$, inv-$\operatorname{atanh}$) & 2.0 & 0.8909 & 560.4 & 40.15\% \\
-Exact VQ4 ($\mathbf{w}_{\mathrm{cent}}$, Zero-Grad) & 2.0 & 0.9573 & 56.7 & 46.29\% \\
-\textbf{ZBP-GPTQ + VQ4 (18.3M, 0-Grad)} & \textbf{2.0} & \textbf{0.908} & \textbf{41.8} & \textbf{49.20\%} \\
+RTN-INT4 (Uniform Linear) & 4.0 & 0.9906 & 23.88 & 51.30\% \\
+NF4 (QLoRA Gaussian Quantile~\cite{dettmers2023qlora}) & 4.0 & 0.9944 & 23.33 & 51.34\% \\
+SH4 Smooth Hyperbolic ($\beta=1.85$)* & 4.0 & 0.9936 & 23.44 & \textbf{51.97\%} \\
+\textbf{GaussBell + SH4 (G1, 35.8M)} & \textbf{4.0} & \textbf{0.9948} & \textbf{23.11} & 51.29\% \\
+\midrule
+RTN-INT2 (Uniform Linear) & 2.0 & 0.7688 & 4557.3 & 36.41\% \\
+Scalar GPTQ-2bit~\cite{frantar2023gptq} (Same 32-Doc $H$) & 2.0 & 0.6432 & 4135.8 & 36.41\% \\
+Scalar SH2 (Hyperbolic 2-bit Cliff) & 2.0 & 0.8447 & 1521.0 & 38.62\% \\
+Exact VQ4 ($\mathbf{w}_{\mathrm{cent}}$, No GPTQ) & 2.0 & 0.9441 & 56.69 & 46.29\% \\
+\textbf{ZBP-GPTQ + Exact VQ4 (18.3M)} & \textbf{2.0} & 0.9076 & \textbf{41.78} & \textbf{49.20\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -251,7 +254,7 @@ PHOTON\_ZUIHO Aggressive ($W=64$) & 47.25 & 0.46G & 65.1 & 1.38 \\
 \end{figure}
 
 \section{Experimental Evaluation \& Fidelity}
-Under identical official \texttt{flexeval} v0.18.3~\cite{flexeval2026} protocols (FP32, 0-shot) on XWinograd-JA (959 items)~\cite{muennighoff2023xwinograd} and JCommonsenseQA (1,119 items)~\cite{kurihara2022jglue} (Table~\ref{tab:main}), \emph{ZUIHO\_nano\_45M} (45.5M) reaches \textbf{52.42\% Macro} and zero-training \textbf{G2 (25.4M, 195~MB)} reaches \textbf{51.33\% Macro}---both surpassing 18T-token Qwen2.5-0.5B Base (49.74\%) and Instruct (51.29\%). Across 5 Japanese prompts, \emph{ZUIHO\_nano\_45M} achieves \textbf{90.0\% Top-1 (45/50)}, \textbf{100.0\% Top-5 (50/50)}, mean KL \textbf{0.0543~nats}, Greedy Distinct-2 \textbf{0.713 vs.\ 0.684}, and \textbf{94.91\% JCSQA item agreement ($+3$ net wins)} (Table~\ref{tab:fid}). Fig.~\ref{fig:strata} confirms balanced accuracy across all byte-length strata and active \texttt{CanonConv4} past-token boundary energy peaking inside the PHOTON coarse trunk (Layers~6--19).
+Under identical official \texttt{flexeval} v0.18.3~\cite{flexeval2026} protocols (FP32, 0-shot) on XWinograd-JA (959 items, 95\% CI $\pm 3.16\%$)~\cite{muennighoff2023xwinograd} and JCommonsenseQA (1,119 items, 95\% CI $\pm 2.93\%$; Macro CI $\pm 2.15\%$)~\cite{kurihara2022jglue} (Table~\ref{tab:main}), \emph{ZUIHO\_nano\_45M} (45.5M cells, $\sim$2.7~b/w) reaches \textbf{52.42\% Macro}, achieving exact statistical parity with the uncompressed 0.813B teacher (JCSQA 52.90\% vs.\ 52.64\%, two-sided McNemar exact $p = 0.7914$~\cite{mcnemar1947note}, $b=27, c=30$). Zero-training \textbf{G2 (25.4M cells, 195~MB, $\sim$1.9~b/w)} reaches \textbf{51.33\% Macro}, matching 18T-token Qwen2.5-0.5B Instruct (51.29\%, difference $+0.04$~pt within CI). Note that G1 attains lower unseen PPL than \texttt{nano\_45M} (23.11 vs.\ 23.68) because higher weight fidelity ($\cos=0.9948$ vs.\ $0.9936$) tracks teacher PPL (22.24) more closely, whereas the $+0.26$~pt JCSQA shift in \texttt{nano\_45M} lies within sampling noise ($p=0.79$). Controlled 4-layer PKM ablations confirm Balanced K-Means cuts peak slot load $7.9\times$ ($2{,}976 \to 376$), while Empirical Bayes + hard bitmask eliminates dead-slot retrieval risk ($12.5\% \to 0.0\%$). Across 5 Japanese prompts (80-token greedy \& $T=0.7$/top-$p=0.9$), \emph{ZUIHO\_nano\_45M} achieves \textbf{90.0\% Top-1 (45/50)}, \textbf{100.0\% Top-5 (50/50)}, mean KL \textbf{0.0543~nats}, Greedy Distinct-2 \textbf{0.713 vs.\ 0.684}, and \textbf{94.91\% JCSQA item agreement} (Table~\ref{tab:fid}). Fig.~\ref{fig:strata} confirms balanced accuracy across byte-length strata and active \texttt{CanonConv4} past-token boundary energy peaking across the PHOTON coarse trunk (Layers~6--19).
 
 \begin{table}[!t]
 \centering

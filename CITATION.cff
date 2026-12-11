@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use ZUIHO, GaussBell-Hyperbolic VQ, int64 Super-Cells, or PHOTON_ZUIHO, please cite this work."
-title: "ZUIHO_nano_45M and GaussBell-Hyperbolic VQ: Zero-Backprop 63.13B Dual-Memory, int64 Super-Cells Down to 15M Parameters, and PHOTON Complementation"
+title: "ZUIHO_nano_45M and GaussBell-Hyperbolic VQ: Zero-Backprop 63.13B Dual-Memory, Packed int64 Super-Cells Down to 15M Cells (1.1-2.7 Bits/Weight), and PHOTON Complementation"
 authors:
   - name: "ZUIHO Research Project (ayunabe)"
-version: "1.0.0"
+version: "2.0.0"
+doi: "10.5281/zenodo.25088141"
 date-released: "2026-12-11"
 repository-code: "https://github.com/ayunabezx/zuiho-oss"
 url: "https://github.com/ayunabezx/zuiho-oss"
